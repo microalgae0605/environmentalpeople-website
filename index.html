@@ -6,7 +6,7 @@
   <title>환경을 생각하는 사람들 (환생사)</title>
   <meta name="description" content="환경을 생각하는 사람들(환생사)은 2024년부터 서울에서 활동하는 청년 기후·환경 단체입니다. 연구하고, 정책을 제안하고, 시민과 함께 실천합니다." />
   <meta property="og:title" content="환경을 생각하는 사람들 (환생사)" />
-  <meta property="og:description" content="배움에서 실천으로, 지속가능한 내일을 함께하다" />
+  <meta property="og:description" content="환경을 생각하는 사람들(환생사)은 2024년부터 서울에서 활동하는 청년 기후·환경 단체입니다. 연구하고, 정책을 제안하고, 시민과 함께 실천합니다." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/photos/2025-01-fresk-first-group.jpg" />
   <meta name="theme-color" content="#1f5130" />
@@ -27,22 +27,22 @@
     })();
   </script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip" href="#main">본문 바로가기</a>
 
+  <!-- 머리글: 6개 페이지에 똑같이 들어 있습니다. 메뉴를 바꾸면 모든 페이지에서 바꿔 주세요. -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="./">
         <img class="brand__logo" src="assets/logo-symbol.png" alt="" width="36" height="36" />
         <span class="brand__name">환경을 생각하는 사람들</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="주요 메뉴">
-        <a href="#about">소개</a>
-        <a href="#work">하는 일</a>
-        <a href="#impact">성과</a>
-        <a href="#record">활동 기록</a>
-        <a href="#partners">함께하는 곳</a>
-        <a href="#join">참여</a>
+        <a href="about.html">소개</a>
+        <a href="work.html">하는 일</a>
+        <a href="impact.html">성과</a>
+        <a href="record.html">활동 기록</a>
+        <a href="join.html">함께하기</a>
       </nav>
       <div class="nav__right">
         <button class="theme" id="themeBtn" type="button" aria-label="어두운 화면으로 바꾸기">
@@ -55,8 +55,7 @@
   </header>
 
   <main id="main">
-    <!-- 첫 화면 -->
-    <section class="hero" id="top">
+    <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <h1>배움에서<br />실천으로</h1>
@@ -66,184 +65,55 @@
           </p>
           <div class="hero__actions">
             <a class="btn" data-link="kakao" target="_blank" rel="noopener">오픈채팅으로 참여하기</a>
-            <a class="link" href="#record">활동 기록 보기</a>
+            <a class="link" href="about.html">환생사 소개</a>
           </div>
         </div>
-
         <div class="hero__photos" id="heroPhotos"></div>
       </div>
-
       <div class="wrap">
         <p class="hero__since" id="since"></p>
       </div>
     </section>
 
-    <!-- 소개 -->
-    <section class="section" id="about">
-      <div class="wrap split">
-        <div class="split__head">
-          <h2>환생사는<br />이렇게 일합니다</h2>
-        </div>
-        <div class="split__body">
-          <p class="prose">
-            좋은 연구는 논문에 머물고, 좋은 활동은 근거가 부족할 때가 많습니다.
-            환생사는 환경 연구소의 <strong>지식</strong>과 환경 단체의 <strong>행동</strong>을 한곳에 모아,
-            기후 · 환경 문제를 실제로 바꾸는 일을 합니다.
-          </p>
-          <ol class="steps" id="steps"></ol>
-
-          <div class="logo-note">
-            <img src="assets/logo-symbol.png" alt="환경을 생각하는 사람들 로고" width="96" height="96" loading="lazy" />
-            <p>
-              <strong>로고</strong> 사람의 옆모습 안에 지구 무늬의 뇌를 그렸습니다.
-              생각하고 배우는 사람(뇌), 푸른 지구(초록과 파랑), 지구와 이어진 사람(옆모습),
-              그리고 환경을 지키는 일의 무게(어두운 색)를 담았습니다.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 하는 일 -->
-    <section class="section section--tint" id="work">
+    <section class="section home-sec">
       <div class="wrap">
-        <div class="section__head">
+        <div class="home-head">
           <h2>하는 일</h2>
-          <p>연구, 정책, 교육, 실천 네 갈래로 활동합니다.</p>
+          <a class="link" href="work.html">하는 일 자세히</a>
         </div>
-        <div class="photo-row" id="workPhotos"></div>
-        <div class="projects" id="projects"></div>
+        <div class="areas" id="homeAreas"></div>
       </div>
     </section>
 
-    <!-- 성과 -->
-    <section class="section" id="impact">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>지금까지 한 일</h2>
-          <p id="impactNote"></p>
-        </div>
-
-        <div class="impact">
-          <p class="impact__summary" id="impactSummary"></p>
-          <div class="impact__mix">
-            <h3 id="mixTitle">기록은 이렇게 나뉩니다</h3>
-            <div class="mixbar" id="mixbar" role="img"></div>
-            <ul class="mixlegend" id="mixlegend"></ul>
+    <section class="section section--tint home-sec">
+      <div class="wrap home-split">
+        <div>
+          <div class="home-head">
+            <h2>최근 성과</h2>
+            <a class="link" href="impact.html">성과 전체</a>
           </div>
+          <ul class="recent" id="homeWins"></ul>
         </div>
-
-        <div class="wins" id="wins"></div>
-      </div>
-    </section>
-
-    <!-- 사진 -->
-    <section class="gallery-sec" aria-labelledby="galleryTitle">
-      <div class="wrap gallery__head">
-        <h2 id="galleryTitle">현장에서</h2>
-        <div class="gallery__nav">
-          <button class="iconbtn" id="galPrev" type="button" aria-label="이전 사진">‹</button>
-          <button class="iconbtn" id="galNext" type="button" aria-label="다음 사진">›</button>
-        </div>
-      </div>
-      <div class="gallery" id="gallery" tabindex="0" aria-label="활동 사진, 옆으로 넘겨 보세요"></div>
-    </section>
-
-    <!-- 활동 기록 -->
-    <section class="section" id="record">
-      <div class="wrap split">
-        <div class="split__head">
-          <h2>활동 기록</h2>
-          <p class="split__sub" id="recordSub"></p>
-          <ol class="milestones" id="milestones"></ol>
-        </div>
-        <div class="split__body">
-          <div class="log__tools">
-            <div class="tabs" id="yearTabs" role="tablist" aria-label="연도"></div>
-            <label class="search">
-              <span class="sr">활동 검색</span>
-              <input type="search" id="logSearch" placeholder="검색: 기후프레스크, MOU, 한강…" />
-            </label>
-            <label class="select">
-              <span class="sr">분류</span>
-              <select id="catSelect"></select>
-            </label>
+        <div>
+          <div class="home-head">
+            <h2>최근 활동</h2>
+            <a class="link" href="record.html">활동 기록 전체</a>
           </div>
-          <p class="log__count" id="logCount" aria-live="polite"></p>
-          <ol class="log" id="logList"></ol>
-          <button class="btn btn--line log__more" id="logMore" type="button" hidden>더 보기</button>
+          <ul class="recent" id="homeRecent"></ul>
         </div>
       </div>
     </section>
 
-    <!-- 함께하는 곳 -->
-    <section class="section section--tint" id="partners">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>함께하는 곳</h2>
-          <p>업무협약을 맺은 단체와 함께 일하는 기관, 활동을 지원해 준 기관입니다.</p>
+    <section class="section home-join">
+      <div class="wrap home-join__inner">
+        <div>
+          <h2>함께하고 싶다면</h2>
+          <p>오픈채팅에 들어와 인사하는 것부터 시작하면 됩니다. 워크숍과 환생팅은 누구나 신청할 수 있습니다.</p>
         </div>
-        <div class="mou" id="mou"></div>
-        <div class="orgs">
-          <div>
-            <h3>협력 기관</h3>
-            <ul class="orglist" id="coop"></ul>
-          </div>
-          <div>
-            <h3>지원 기관</h3>
-            <ul class="orglist" id="support"></ul>
-          </div>
+        <div class="home-join__actions">
+          <a class="btn" data-link="kakao" target="_blank" rel="noopener">오픈채팅 참여</a>
+          <a class="link" href="join.html">참여 방법 보기</a>
         </div>
-      </div>
-    </section>
-
-    <!-- 사람들 -->
-    <section class="section" id="people">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>공동대표</h2>
-          <p>연구, 거버넌스, 실천을 한 사람씩 맡고 있습니다.</p>
-        </div>
-        <div class="leaders" id="leaders"></div>
-        <div class="members">
-          <h3>정회원</h3>
-          <p id="members"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 참여 -->
-    <section class="section join" id="join">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>함께하려면</h2>
-        </div>
-        <div class="ways">
-          <div class="way">
-            <h3>오픈채팅에 들어오세요</h3>
-            <p>모임과 워크숍 소식을 가장 먼저 알립니다. 들어와서 인사만 해도 괜찮습니다.</p>
-            <a class="link" data-link="kakao" target="_blank" rel="noopener">오픈채팅 참여</a>
-          </div>
-          <div class="way">
-            <h3>프로그램에 참여하세요</h3>
-            <p>기후프레스크 워크숍과 환생팅에 누구나 신청할 수 있습니다. 정회원이 되려면 설명회에 참석합니다.</p>
-            <a class="link" data-link="program" target="_blank" rel="noopener">프로그램 신청</a>
-          </div>
-          <div class="way">
-            <h3>기관이라면, 협약을 제안하세요</h3>
-            <p>공동 연구, 교육, 캠페인을 함께할 기관과 업무협약(MOU)을 맺습니다. 강연 · 워크숍 의뢰도 받습니다.</p>
-            <a class="link" data-link="mou" target="_blank" rel="noopener">협약 문의</a>
-          </div>
-        </div>
-        <p class="contact">
-          메일 <a data-link="email" id="mailText"></a>
-          <span aria-hidden="true">·</span>
-          인스타그램 <a data-link="instagram" target="_blank" rel="noopener">@environmental_people</a>
-        </p>
-        <p class="platform-note">
-          환경 뉴스와 연구 소식, 환경 일정은 공동대표 앨지닥터가 운영하는
-          <a data-link="platform" target="_blank" rel="noopener">앨지닥터의 환경 작업실</a>에서 볼 수 있습니다.
-        </p>
       </div>
     </section>
   </main>
@@ -255,10 +125,11 @@
         <p>배움에서 실천으로, 지속가능한 내일을 함께하다</p>
       </div>
       <ul class="footer__links">
+        <li><a href="about.html">소개</a></li>
+        <li><a href="join.html">함께하기</a></li>
         <li><a data-link="instagram" target="_blank" rel="noopener">인스타그램</a></li>
         <li><a data-link="kakao" target="_blank" rel="noopener">오픈채팅</a></li>
         <li><a data-link="email">메일</a></li>
-        <li><a data-link="platform" target="_blank" rel="noopener">앨지닥터의 환경 작업실</a></li>
       </ul>
       <small class="footer__copy">© <span id="year"></span> 환경을 생각하는 사람들</small>
     </div>
