@@ -33,7 +33,7 @@
   <!-- 머리글: 6개 페이지에 똑같이 들어 있습니다. 메뉴를 바꾸면 모든 페이지에서 바꿔 주세요. -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="./">
+      <a class="brand" href="index.html">
         <img class="brand__logo" src="assets/logo-symbol.png" alt="" width="36" height="36" />
         <span class="brand__name">환경을 생각하는 사람들</span>
       </a>
@@ -58,28 +58,58 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <h1>배움에서<br />실천으로</h1>
-          <p class="hero__lead">
-            환경을 생각하는 사람들(환생사)은 연구자, 정책 활동가, 교육자가 함께 만든 단체입니다.
-            논문을 읽고 정책을 제안하고, 시민과 직접 워크숍을 엽니다.
-          </p>
+          <p class="hero__identity">서울에서 시작한 청년 기후·환경 단체</p>
+          <h1>배움에서<br />실천으로<span aria-hidden="true">.</span></h1>
+          <p class="hero__lead">기후불안을 연구하고, 청년의 목소리를 서울시 정책에 담고, 시민과 카드 42장으로 기후변화를 공부합니다.</p>
           <div class="hero__actions">
-            <a class="btn" data-link="kakao" target="_blank" rel="noopener">오픈채팅으로 참여하기</a>
+            <a class="btn" href="join.html">활동에 참여하기</a>
             <a class="link" href="about.html">환생사 소개</a>
           </div>
         </div>
         <div class="hero__photos" id="heroPhotos"></div>
       </div>
+      <div class="wrap hero__foot">
+        <p id="since"></p>
+        <a class="link" href="record.html">활동 기록 보기</a>
+      </div>
+    </section>
+
+    <section class="section home-sec field-notes" aria-labelledby="fieldTitle">
       <div class="wrap">
-        <p class="hero__since" id="since"></p>
+        <div class="home-head">
+          <h2 id="fieldTitle">활동 현장</h2>
+          <a class="link" href="record.html">기록 전체 보기</a>
+        </div>
+        <div class="field-grid">
+          <article class="field-story">
+            <a href="https://environmentalpeople.com/history_2026/?bmode=view&amp;idx=170300320&amp;q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&amp;t=board">
+              <img src="assets/photos/2026-02-hwansaengting-5.jpg" alt="지도를 띄운 화면을 보며 매파톤 교육을 듣는 정회원들" loading="lazy" />
+              <div class="field-copy">
+                <p class="field-meta"><time datetime="2026-02">2026.02</time> · 정회원 모임</p>
+                <h3>지도의 빈칸을 채우는 환생팅</h3>
+                <p>다섯 번째 환생팅에서는 기후재난에 취약한 지역의 지도를 함께 만드는 매파톤을 배웠습니다.</p>
+              </div>
+            </a>
+          </article>
+          <article class="field-story">
+            <a href="https://environmentalpeople.com/history_2026/?bmode=view&amp;idx=170512779&amp;q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&amp;t=board">
+              <img src="assets/photos/2026-03-lets-crew-orientation.jpg" alt="렛츠 크루 오리엔테이션에서 사업 안내를 듣는 참가자들" loading="lazy" />
+              <div class="field-copy">
+                <p class="field-meta"><time datetime="2026-03">2026.03</time> · 교육과 공론</p>
+                <h3>관악에서 시작한 기후 커뮤니티</h3>
+                <p>환생사 CCC팀이 ‘렛츠 크루’에 선정돼 오리엔테이션에 참석했습니다. 청년 활동가 모임과 기후 워크숍을 준비하는 첫 자리였습니다.</p>
+              </div>
+            </a>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section home-sec">
       <div class="wrap">
         <div class="home-head">
-          <h2>하는 일</h2>
-          <a class="link" href="work.html">하는 일 자세히</a>
+          <h2>네 갈래의 활동</h2>
+          <a class="link" href="work.html">전체 프로젝트</a>
         </div>
         <div class="areas" id="homeAreas"></div>
       </div>
@@ -108,11 +138,11 @@
       <div class="wrap home-join__inner">
         <div>
           <h2>함께하고 싶다면</h2>
-          <p>오픈채팅에 들어와 인사하는 것부터 시작하면 됩니다. 워크숍과 환생팅은 누구나 신청할 수 있습니다.</p>
+          <p>기후불안 연구에 의견을 보태거나, 모임과 워크숍 소식을 받아보세요.</p>
         </div>
         <div class="home-join__actions">
           <a class="btn" data-link="kakao" target="_blank" rel="noopener">오픈채팅 참여</a>
-          <a class="link" href="join.html">참여 방법 보기</a>
+          <a class="link" href="join.html#individual">참여 방법 보기</a>
         </div>
       </div>
     </section>

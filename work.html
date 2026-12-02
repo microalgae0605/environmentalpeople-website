@@ -33,7 +33,7 @@
   <!-- 머리글: 6개 페이지에 똑같이 들어 있습니다. 메뉴를 바꾸면 모든 페이지에서 바꿔 주세요. -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="./">
+      <a class="brand" href="index.html">
         <img class="brand__logo" src="assets/logo-symbol.png" alt="" width="36" height="36" />
         <span class="brand__name">환경을 생각하는 사람들</span>
       </a>
@@ -59,12 +59,16 @@
       <div class="wrap">
         <h1>하는 일</h1>
         <p>연구, 정책, 교육, 실천 네 갈래로 활동합니다.</p>
+        <nav class="section-nav" aria-label="이 페이지의 내용">
+          <a href="#projects">분야별 프로젝트</a>
+          <a href="#galleryTitle">현장 사진</a>
+        </nav>
       </div>
     </header>
 
     <section class="section section--first">
       <div class="wrap">
-        <div class="photo-row" id="workPhotos"></div>
+        <h2 class="content-title">분야별 프로젝트</h2>
         <div class="projects" id="projects"></div>
       </div>
     </section>

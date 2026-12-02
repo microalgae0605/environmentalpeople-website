@@ -8,7 +8,10 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const H = EP.history;
   const latest = H[0], first = H[H.length - 1];
-  const partnersTotal = EP.partners.mou.length + EP.partners.coop.length + EP.partners.support.length;
+
+  const recordTitle = (record, label) => record.source
+    ? `<a class="record-link" href="${esc(record.source)}">${label}</a>`
+    : label;
 
   const photo = (p, lazy = true) => `
     <figure class="ph">
@@ -28,18 +31,15 @@
 
   /* ---------- 홈 ---------- */
   if (has("heroPhotos")) {
-    $("#heroPhotos").innerHTML = EP.photos.hero.map((p, i) => photo(p, i > 0)).join("");
+    $("#heroPhotos").innerHTML = photo(EP.photos.hero, false);
     $("#since").innerHTML =
-      `${first.y}년 ${first.m}월 서울청년정책네트워크에서 처음 모였습니다. ` +
-      `그 뒤 ${latest.y}년 ${latest.m}월까지 <b>활동 ${H.length}건</b>을 기록했고, ` +
-      `<b>기관 ${partnersTotal}곳</b>과 함께했습니다. 지금 정회원은 ${EP.manualStats.members}명입니다.`;
+      `${first.y}년 ${first.m}월 첫 모임부터 ${latest.y}년 ${latest.m}월까지 <b>활동 ${H.length}건</b>을 기록했습니다.`;
   }
   if (has("homeAreas")) {
     $("#homeAreas").innerHTML = EP.projectGroups.map((g) => `
       <div class="area">
-        <h3>${g.area}</h3>
+        <h3><a href="work.html#${g.id}">${esc(g.area)}</a></h3>
         <p>${esc(g.summary)}</p>
-        <p class="area__items">${g.items.filter((it) => it.status !== "마침").map((it) => esc(it.t)).join(", ")}</p>
       </div>`).join("");
   }
   if (has("homeWins")) {
@@ -49,7 +49,7 @@
   }
   if (has("homeRecent")) {
     // 최근 성과와 겹치는 '선정' 소식과 내부 회의는 빼고 보여줍니다.
-    $("#homeRecent").innerHTML = H.filter((h) => h.cat !== "회의" && !/선정/.test(h.title)).slice(0, 5).map((h) => `<li><time>${h.y}.${String(h.m).padStart(2, "0")}</time><span>${esc(h.title)}</span></li>`).join("");
+    $("#homeRecent").innerHTML = H.filter((h) => h.cat !== "회의" && !/선정/.test(h.title)).slice(0, 5).map((h) => `<li><time>${h.y}.${String(h.m).padStart(2, "0")}</time><span>${recordTitle(h, esc(h.title))}</span></li>`).join("");
   }
 
   /* ---------- 소개 ---------- */
@@ -71,6 +71,7 @@
         <p class="leader__role">${esc(l.role)}</p>
         <blockquote>${esc(l.q)}</blockquote>
       </article>`).join("");
+    $("#memberTitle").textContent = `정회원 ${EP.manualStats.members}명`;
     $("#members").innerHTML = EP.talents.map((t) => `<b>${esc(t.n)}</b> ${t.tags.slice(0, 2).map(esc).join(", ")}`).join("<br />");
   }
   if (has("mou")) {
@@ -93,10 +94,9 @@
 
   /* ---------- 하는 일 ---------- */
   if (has("projects")) {
-    $("#workPhotos").innerHTML = EP.photos.work.map((p) => photo(p)).join("");
     const stateText = { 준비: "준비 중", 마침: "마침" };
     $("#projects").innerHTML = EP.projectGroups.map((g) => `
-      <div class="pgroup">
+      <div class="pgroup" id="${g.id}">
         <h3>${g.area}</h3>
         ${g.items.map((it) => `
           <div class="pitem">
@@ -143,7 +143,7 @@
     const st = { y: "전체", c: "전체", q: "", shown: 30 };
     $("#yearTabs").innerHTML = ["전체", ...years].map((y) => {
       const n = y === "전체" ? H.length : H.filter((h) => h.y === y).length;
-      return `<button class="tab" role="tab" type="button" aria-selected="${y === "전체"}" data-y="${y}">${y}<span class="n">${n}</span></button>`;
+      return `<button class="tab" type="button" aria-pressed="${y === "전체"}" data-y="${y}">${y}<span class="n">${n}</span></button>`;
     }).join("");
     $("#catSelect").innerHTML = ["전체", ...cats.map((x) => x.c)].map((c) => `<option value="${c}">${c === "전체" ? "모든 분류" : c}</option>`).join("");
 
@@ -157,7 +157,7 @@
       let html = "", last = "";
       view.forEach((h) => {
         if (h.ym !== last) { html += `<li class="log__month">${h.y}년 ${h.m}월</li>`; last = h.ym; }
-        html += `<li class="log__item"><span>${h.cat}</span><div>${mark(h.title)}</div></li>`;
+        html += `<li class="log__item"><span>${h.cat}</span><div>${recordTitle(h, mark(h.title))}</div></li>`;
       });
       $("#logList").innerHTML = html || `<li class="log__empty">맞는 기록이 없습니다.</li>`;
       $("#logMore").hidden = list.length <= st.shown;
@@ -166,7 +166,7 @@
     $("#yearTabs").addEventListener("click", (e) => {
       const b = e.target.closest(".tab"); if (!b) return;
       st.y = b.dataset.y; st.shown = 30;
-      $$("#yearTabs .tab").forEach((t) => t.setAttribute("aria-selected", t === b));
+      $$("#yearTabs .tab").forEach((t) => t.setAttribute("aria-pressed", t === b));
       renderLog();
     });
     $("#catSelect").addEventListener("change", (e) => { st.c = e.target.value; st.shown = 30; renderLog(); });
@@ -198,5 +198,10 @@
   const toggle = $("#navToggle"), links = $("#navLinks");
   const setMenu = (open) => { toggle.setAttribute("aria-expanded", open); links.classList.toggle("open", open); toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기"); };
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
 })();
