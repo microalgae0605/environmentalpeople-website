@@ -11,8 +11,11 @@ EP.links = {
   kakao: "https://open.kakao.com/o/gCwQPWUh",
   email: "mailto:environmentalpeople0605@gmail.com",
   platform: "https://environmentalplatform.com",
-  // 아래 두 링크는 지금 아임웹 폼을 그대로 씁니다. 새 폼(구글폼 등)이 생기면 바꾸세요.
-  mou: "https://environmentalpeople.com/group",
+  // 공식 사이트의 참여 안내 및 신청 양식
+  mou: "https://environmentalpeople.com/MOU_apply",
+  survey: "https://environmentalpeople.com/survey_participate",
+  membership: "https://environmentalpeople.com/join",
+  request: "https://environmentalpeople.com/request/",
   program: "https://environmentalpeople.com/program_participation",
 };
 
@@ -61,7 +64,7 @@ EP.projectGroups = [
     { t: "온라인 환경 강의", d: "어디서나 들을 수 있는 기후·환경 강의를 준비하고 있습니다.", status: "준비" },
   ]},
   { id: "action", area: "실천 · 소통", summary: "매달 환생팅으로 모이고, 한강 정화와 플로깅에 나갑니다.", items: [
-    { t: "환생팅", d: "정회원과 관심 있는 분들이 매달 모여 공부하고 교류하는 정기 모임입니다.", status: "진행" },
+    { t: "환생팅", d: "정회원들이 모여 환경 주제를 함께 공부하고 활동 경험을 나눕니다.", status: "진행" },
     { t: "플로깅 · 한강 정화", d: "서울시 미래한강본부 '한강지킴이' 사업과 연계해 쓰레기를 줍습니다.", status: "진행" },
     { t: "차열페인트 바닥화", d: "청년 아티스트와 함께 열을 반사하는 페인트로 바닥화를 그렸습니다.", status: "마침" },
   ]},
@@ -174,16 +177,16 @@ EP.talents = [
 /* 활동 기록 — "분류|YYYY-MM|제목" (최신순) */
 EP.historyRaw = `
 회의|2026-03|환생사 2026년 3회차 온라인 설명회 초청 및 진행
-교육 & 공론|2026-03|2026 <렛츠 크루 - 커넥팅> 커뮤니티 지원사업 오리엔테이션
+교육 & 공론|2026-03|2026 <렛츠 크루 - 커넥팅> 커뮤니티 지원사업 오리엔테이션|https://environmentalpeople.com/history_2026/?bmode=view&idx=170512779&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
 교육 & 공론|2026-03|2026 <렛츠 크루 - 커넥팅> 커뮤니티 지원사업 선정
-교육 & 공론|2026-03|제4회 환경을 생각하는 사람들 기후프레스크 개최
-교육 & 공론|2026-03|서울시립과학관 기후프레스크 워크숍 진행
+교육 & 공론|2026-03|제4회 환경을 생각하는 사람들 기후프레스크 개최|https://environmentalpeople.com/history_2026/?bmode=view&idx=170521005&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
+교육 & 공론|2026-03|서울시립과학관 기후프레스크 워크숍 진행|https://environmentalpeople.com/history_2026/?bmode=view&idx=170485798&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
 회의|2026-03|환생사 2026년 2회차 온라인 설명회 초청 및 진행
-교육 & 공론|2026-03|고양시립 주엽어린이도서관 주니어 기후프레스크 퍼실리테이터 참여
+교육 & 공론|2026-03|고양시립 주엽어린이도서관 주니어 기후프레스크 퍼실리테이터 참여|https://environmentalpeople.com/history_2026/?bmode=view&idx=170301046&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
 정책 & 입법|2026-02|2026년 '녹색서울실천공모사업' 선정 공고
 회의|2026-02|환경을 생각하는 사람들 운영위원회 & 임시총회
-기타 활동|2026-02|환경을 생각하는 사람들 제5회 환생팅 (정회원 정기모임)
-교육 & 공론|2026-02|경기도 청년참여기구 5기 정책발굴 자문간담회
+기타 활동|2026-02|환경을 생각하는 사람들 제5회 환생팅 (정회원 정기모임)|https://environmentalpeople.com/history_2026/?bmode=view&idx=170300320&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
+교육 & 공론|2026-02|경기도 청년참여기구 5기 정책발굴 자문간담회|https://environmentalpeople.com/history_2026/?bmode=view&idx=170107129&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
 회의|2026-02|환경을 생각하는 사람들 운영위원회 2기 간담회
 정책 & 입법|2026-02|2025 서울청년정책네트워크 시정참여교육 참여 - 사람책 연사 진행
 기타 활동|2026-02|국제청년센터 2026년 공익활동 공모 사업 선정
@@ -342,8 +345,8 @@ EP.historyRaw = `
 `;
 
 EP.history = EP.historyRaw.trim().split("\n").map((line) => {
-  const [cat, ym, title] = line.split("|");
-  return { cat, ym, y: ym.slice(0, 4), m: +ym.slice(5, 7), title };
+  const [cat, ym, title, source] = line.split("|");
+  return { cat, ym, y: ym.slice(0, 4), m: +ym.slice(5, 7), title, source };
 });
 
 /* 여정의 이정표 (타임라인 상단 하이라이트) */

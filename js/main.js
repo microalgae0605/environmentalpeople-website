@@ -9,6 +9,10 @@
   const H = EP.history;
   const latest = H[0], first = H[H.length - 1];
 
+  const recordTitle = (record, label) => record.source
+    ? `<a class="record-link" href="${esc(record.source)}">${label}</a>`
+    : label;
+
   const photo = (p, lazy = true) => `
     <figure class="ph">
       <div class="ph__img"><img src="${p.src}" alt="${esc(p.cap)}" ${lazy ? 'loading="lazy"' : ""} decoding="async" /></div>
@@ -45,7 +49,7 @@
   }
   if (has("homeRecent")) {
     // 최근 성과와 겹치는 '선정' 소식과 내부 회의는 빼고 보여줍니다.
-    $("#homeRecent").innerHTML = H.filter((h) => h.cat !== "회의" && !/선정/.test(h.title)).slice(0, 5).map((h) => `<li><time>${h.y}.${String(h.m).padStart(2, "0")}</time><span>${esc(h.title)}</span></li>`).join("");
+    $("#homeRecent").innerHTML = H.filter((h) => h.cat !== "회의" && !/선정/.test(h.title)).slice(0, 5).map((h) => `<li><time>${h.y}.${String(h.m).padStart(2, "0")}</time><span>${recordTitle(h, esc(h.title))}</span></li>`).join("");
   }
 
   /* ---------- 소개 ---------- */
@@ -153,7 +157,7 @@
       let html = "", last = "";
       view.forEach((h) => {
         if (h.ym !== last) { html += `<li class="log__month">${h.y}년 ${h.m}월</li>`; last = h.ym; }
-        html += `<li class="log__item"><span>${h.cat}</span><div>${mark(h.title)}</div></li>`;
+        html += `<li class="log__item"><span>${h.cat}</span><div>${recordTitle(h, mark(h.title))}</div></li>`;
       });
       $("#logList").innerHTML = html || `<li class="log__empty">맞는 기록이 없습니다.</li>`;
       $("#logMore").hidden = list.length <= st.shown;

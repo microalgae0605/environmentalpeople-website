@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>함께하기 | 환경을 생각하는 사람들</title>
-  <meta name="description" content="환경을 생각하는 사람들과 함께하는 방법: 오픈채팅, 프로그램 참여, 기관 협약." />
+  <meta name="description" content="환경을 생각하는 사람들과 함께하는 방법: 프로그램 모집, 기후불안 설문, 정회원 수요조사, 프로젝트 의뢰 및 기관 협약." />
   <meta property="og:title" content="함께하기 | 환경을 생각하는 사람들" />
-  <meta property="og:description" content="환경을 생각하는 사람들과 함께하는 방법: 오픈채팅, 프로그램 참여, 기관 협약." />
+  <meta property="og:description" content="환경을 생각하는 사람들과 함께하는 방법: 프로그램 모집, 기후불안 설문, 정회원 수요조사, 프로젝트 의뢰 및 기관 협약." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/photos/2025-01-fresk-first-group.jpg" />
   <meta name="theme-color" content="#1f5130" />
@@ -33,7 +33,7 @@
   <!-- 머리글: 6개 페이지에 똑같이 들어 있습니다. 메뉴를 바꾸면 모든 페이지에서 바꿔 주세요. -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="./">
+      <a class="brand" href="index.html">
         <img class="brand__logo" src="assets/logo-symbol.png" alt="" width="36" height="36" />
         <span class="brand__name">환경을 생각하는 사람들</span>
       </a>
@@ -58,29 +58,40 @@
     <header class="page-head">
       <div class="wrap">
         <h1>함께하기</h1>
-        <p>누구나 참여할 수 있습니다. 기관과의 협력도 환영합니다.</p>
+        <p>시민으로 참여하는 방법과 기관에서 교육·협력을 의뢰하는 방법을 안내합니다.</p>
+        <nav class="section-nav" aria-label="참여 안내 바로가기">
+          <a href="#individual">개인 참여</a>
+          <a href="#organization">기관 협력</a>
+          <a href="#contact">연락처</a>
+        </nav>
       </div>
     </header>
 
     <section class="section section--first">
       <div class="wrap">
-        <div class="ways">
-          <div class="way">
-            <h2>모임 소식 받기</h2>
-            <p>모임과 워크숍 소식을 가장 먼저 알립니다. 들어와서 인사만 해도 괜찮습니다.</p>
+        <section class="join-group" id="individual" aria-labelledby="individualTitle">
+          <div class="join-heading">
+            <h2 id="individualTitle">개인으로 참여하기</h2>
+            <p>모임 소식은 카카오 오픈채팅에서 받아보세요.</p>
             <a class="link" data-link="kakao" target="_blank" rel="noopener">오픈채팅 참여</a>
           </div>
-          <div class="way">
-            <h2>프로그램 참여</h2>
-            <p>기후프레스크 워크숍과 환생팅에 누구나 신청할 수 있습니다. 정회원이 되려면 온라인 설명회에 참석합니다.</p>
-            <a class="link" data-link="program" target="_blank" rel="noopener">프로그램 신청</a>
+          <ul class="join-list">
+            <li><h3>프로그램 모집</h3><p>교육, 토론, 봉사 등 관심 있는 주제로 찾아보고, 일정과 참가비를 확인하세요.</p><a class="link" data-link="program">모집 안내 보기</a></li>
+            <li><h3>기후불안 설문</h3><p>기후변화를 겪으며 느낀 감정을 들려주세요. 대한민국 국민 누구나 온라인으로 참여할 수 있고, 약 5~10분이 걸립니다.</p><a class="link" data-link="survey">설문 참여 안내</a></li>
+            <li><h3>정회원 수요조사</h3><p>환생사에서 꾸준히 활동하고 싶다면 관심 분야와 함께하고 싶은 일을 알려주세요.</p><a class="link" data-link="membership">정회원 수요조사 작성</a></li>
+          </ul>
+        </section>
+        <section class="join-group" id="organization" aria-labelledby="organizationTitle">
+          <div class="join-heading">
+            <h2 id="organizationTitle">기관과 함께하기</h2>
+            <a class="link" href="about.html#partners">함께한 기관 보기</a>
           </div>
-          <div class="way">
-            <h2>기관 협력</h2>
-            <p>공동 연구, 교육, 캠페인을 함께할 기관과 업무협약(MOU)을 맺습니다. 강연 · 워크숍 의뢰도 받습니다.</p>
-            <a class="link" data-link="mou" target="_blank" rel="noopener">협약 문의</a>
-          </div>
-        </div>
+          <ul class="join-list">
+            <li><h3>강연·프로젝트 의뢰</h3><p>기후 워크숍이나 환경 프로젝트를 준비하는 학교·기관·단체는 함께하고 싶은 내용을 보내주세요.</p><a class="link" data-link="request">프로젝트 의뢰하기</a></li>
+            <li><h3>업무협약 제안</h3><p>장기 협력을 제안하려면 기관의 활동 이력과 공동으로 추진할 연구·교육·캠페인을 소개해 주세요.</p><a class="link" data-link="mou">업무협약 문의하기</a></li>
+          </ul>
+        </section>
+        <h2 class="contact-heading" id="contact">연락처</h2>
         <dl class="contact">
           <div><dt>메일</dt><dd><a data-link="email" id="mailText"></a></dd></div>
           <div><dt>인스타그램</dt><dd><a data-link="instagram" target="_blank" rel="noopener">@environmental_people</a></dd></div>
