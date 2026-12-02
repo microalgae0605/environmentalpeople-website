@@ -42,25 +42,25 @@ EP.rgai = [
 
 /* 우리가 하는 일 — 분야별 (status: 진행 / 준비 / 마침) */
 EP.projectGroups = [
-  { area: "연구", summary: "기후불안, 기후 불평등, 에코웨딩을 조사하고 논문을 함께 읽습니다.", items: [
+  { id: "research", area: "연구", summary: "기후불안, 기후 불평등, 에코웨딩을 조사하고 논문을 함께 읽습니다.", items: [
     { t: "기후불안 연구", d: "기후위기가 마음에 미치는 영향을 조사하고 대응 방법을 찾습니다. 한국보건사회연구원 · 마음당 심리상담센터와 협력합니다.", status: "진행" },
     { t: "논문 스터디", d: "기후·환경 논문을 함께 읽고 그 내용을 기사로 정리합니다.", status: "진행" },
     { t: "에코웨딩 연구", d: "결혼식에서 나오는 탄소를 측정하고 친환경 웨딩 방법을 찾습니다.", status: "진행" },
     { t: "기후 정의 연구", d: "지역마다 다른 기후변화 영향을 분석했습니다. (2024, 서울시공익활동지원센터 지원)", status: "마침" },
   ]},
-  { area: "정책 · 거버넌스", summary: "서울청년정책네트워크에서 청년 기후 · 환경 정책을 만들고 제안합니다.", items: [
+  { id: "policy", area: "정책 · 거버넌스", summary: "서울청년정책네트워크에서 청년 기후 · 환경 정책을 만들고 제안합니다.", items: [
     { t: "서울청년정책네트워크", d: "기후환경분과에서 서울시 청년 기후·환경 정책을 만들고 제안합니다.", status: "진행" },
     { t: "정책 제안", d: "기후위기 대응과 제도 개선을 위한 정책 의견을 냅니다.", status: "진행" },
     { t: "환경 공론장", d: "여러 이해관계자가 함께 이야기하는 공론장을 열고 진행합니다.", status: "진행" },
   ]},
-  { area: "교육", summary: "기후프레스크 워크숍과 강연으로 공공기관, 기업, 도서관을 찾아갑니다.", items: [
+  { id: "education", area: "교육", summary: "기후프레스크 워크숍과 강연으로 공공기관, 기업, 도서관을 찾아갑니다.", items: [
     { t: "기후프레스크 워크숍", d: "42장의 카드로 기후변화의 원인과 결과를 이어 보는 3시간짜리 협력형 워크숍입니다. 공공기관 · 기업 · 도서관에서 진행했습니다.", status: "진행" },
     { t: "<10월의 하늘> 기부 강연", d: "매년 10월 마지막 토요일, 지역 도서관에서 청소년에게 환경 과학을 강연합니다.", status: "진행" },
     { t: "환경 강연 · 출연", d: "강연과 토론회, 방송에서 기후·환경 이야기를 전합니다.", status: "진행" },
     { t: "환경 진로 멘토링", d: "환경 분야 진로를 찾는 분들과 실무 경험을 나눕니다.", status: "진행" },
     { t: "온라인 환경 강의", d: "어디서나 들을 수 있는 기후·환경 강의를 준비하고 있습니다.", status: "준비" },
   ]},
-  { area: "실천 · 소통", summary: "매달 환생팅으로 모이고, 한강 정화와 플로깅에 나갑니다.", items: [
+  { id: "action", area: "실천 · 소통", summary: "매달 환생팅으로 모이고, 한강 정화와 플로깅에 나갑니다.", items: [
     { t: "환생팅", d: "정회원과 관심 있는 분들이 매달 모여 공부하고 교류하는 정기 모임입니다.", status: "진행" },
     { t: "플로깅 · 한강 정화", d: "서울시 미래한강본부 '한강지킴이' 사업과 연계해 쓰레기를 줍습니다.", status: "진행" },
     { t: "차열페인트 바닥화", d: "청년 아티스트와 함께 열을 반사하는 페인트로 바닥화를 그렸습니다.", status: "마침" },
@@ -69,17 +69,13 @@ EP.projectGroups = [
 
 /* 사진 — 활동 기록 게시글에서 가져온 실제 사진 */
 EP.photos = {
-  hero: [
-    { src: "assets/photos/2025-01-fresk-first-group.jpg", ym: "2025.01", cap: "환생사가 처음 연 기후프레스크 워크숍" },
-    { src: "assets/photos/2025-12-year-end-party.jpg", ym: "2025.12", cap: "지구를 지키는 배움터와 함께한 연말 모임" },
-    { src: "assets/photos/2025-10-october-sky-lecture.jpg", ym: "2025.10", cap: "<10월의 하늘> 도서관 과학 기부 강연" },
-  ],
-  work: [
+  hero: { src: "assets/photos/2025-01-fresk-first-group.jpg", ym: "2025.01", cap: "환생사가 처음 연 기후프레스크 워크숍" },
+  gallery: [
     { src: "assets/photos/2025-01-fresk-first-workshop.jpg", ym: "2025.01", cap: "첫 기후프레스크, 카드를 펼쳐 놓고" },
     { src: "assets/photos/2025-10-governance-forum.jpg", ym: "2025.10", cap: "국가기후위기대응대책 거버넌스 포럼" },
     { src: "assets/photos/2025-05-hangang-cleanup.jpg", ym: "2025.05", cap: "한강 쓰레기줍기 자원봉사" },
-  ],
-  gallery: [
+    { src: "assets/photos/2025-12-year-end-party.jpg", ym: "2025.12", cap: "지구를 지키는 배움터와 함께한 연말 모임" },
+    { src: "assets/photos/2025-10-october-sky-lecture.jpg", ym: "2025.10", cap: "<10월의 하늘> 도서관 과학 기부 강연" },
     { src: "assets/photos/2025-07-beautiful-coffee-fresk.jpg", ym: "2025.07", cap: "아름다운커피와 함께한 기후프레스크" },
     { src: "assets/photos/2025-07-cool-paint-mural.jpg", ym: "2025.07", cap: "차열페인트 바닥화 2차 작업" },
     { src: "assets/photos/2025-09-microalgae-lecture.jpg", ym: "2025.09", cap: "서울시민대학 미세조류 강연" },

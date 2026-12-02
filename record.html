@@ -64,14 +64,17 @@
 
     <section class="section section--first">
       <div class="wrap split">
-        <div class="split__head">
-          <h2>이정표</h2>
+        <div class="record__summary">
+          <h2>전체 기록 검색</h2>
           <p class="split__sub" id="recordSub"></p>
-          <ol class="milestones" id="milestones"></ol>
+          <details class="record__milestones">
+            <summary>환생사의 주요 이정표</summary>
+            <ol class="milestones" id="milestones"></ol>
+          </details>
         </div>
-        <div class="split__body">
+        <div class="split__body" id="archive">
           <div class="log__tools">
-            <div class="tabs" id="yearTabs" role="tablist" aria-label="연도"></div>
+            <div class="tabs" id="yearTabs" role="group" aria-label="연도"></div>
             <label class="search">
               <span class="sr">활동 검색</span>
               <input type="search" id="logSearch" placeholder="검색: 기후프레스크, MOU, 한강…" />
